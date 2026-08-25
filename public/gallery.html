@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — LensCraft Visual Story</title>
+  <meta name="description" content="Fullscreen photography gallery and editorial story by Alexander Vance.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .gallery-masonry {
+      column-count: 2;
+      column-gap: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .gallery-masonry { column-count: 1; }
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      cursor: pointer;
+      background-color: var(--bg-card);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform var(--transition-smooth);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,12,0.85) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+    }
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo">
+        LENSCRAFT <span class="logo-dot"></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Studio</a></li>
+        <li><a href="/booking.html">Booking & Rates</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="nav-admin-link">Studio Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/photo-studio.html" class="btn btn-outline btn-sm" style="border-color: rgba(201,168,76,0.4); color: var(--accent-gold);">📸 Click Photo</a>
+        <a href="/booking.html" class="btn btn-primary btn-sm btn-header-cta">Book a Session</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="brand-logo" style="margin-bottom: 2rem;">
+      LENSCRAFT <span class="logo-dot"></span>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Photo Studio</a></li>
+      <li><a href="/booking.html">Booking & Rates</a></li>
+      <li><a href="/contact.html">Contact & Inquiries</a></li>
+      <li><a href="/admin.html">Photographer Portal</a></li>
+    </ul>
+    <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="/photo-studio.html" class="btn btn-outline" style="width: 100%; border-color: var(--accent-gold); color: var(--accent-gold);">📸 Open AI Shutter</a>
+      <a href="/booking.html" class="btn btn-primary" style="width: 100%;">Reserve Session</a>
+    </div>
+  </nav>
+
+  <!-- Gallery Header Story Banner -->
+  <section class="section" style="padding-top: 9rem; padding-bottom: 4rem; background: radial-gradient(circle at 50% 0%, #1a1a24 0%, #0a0a0c 80%); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div style="margin-bottom: 1.5rem;">
+        <a href="/portfolio.html" style="color: var(--text-muted); font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+          ← Back to All Portfolios
+        </a>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem;">
+        <div style="max-width: 750px;">
+          <span class="gallery-card-category" id="galleryCategoryBadge" style="position: static; display: inline-block; margin-bottom: 0.8rem;">Category</span>
+          <h1 class="hero-title" id="galleryTitle" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0.5rem;">Project Title</h1>
+          <p id="gallerySubtitle" style="font-size: 1.15rem; color: var(--accent-gold); margin-bottom: 1.25rem; font-weight: 300;">Subtitle</p>
+          <p id="galleryDescription" style="color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem;">Project description narrative...</p>
+        </div>
+
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; min-width: 260px;">
+          <div style="margin-bottom: 0.8rem;">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; display: block;">Location</span>
+            <span id="galleryLocation" style="font-weight: 500; color: var(--text-primary);">Ravello, Italy</span>
+          </div>
+          <div style="margin-bottom: 0.8rem;">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; display: block;">Commission / Client</span>
+            <span id="galleryClient" style="font-weight: 500; color: var(--text-primary);">Elena & Mateo</span>
+          </div>
+          <div style="margin-bottom: 1.25rem;">
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; display: block;">Date</span>
+            <span id="galleryDate" style="font-weight: 500; color: var(--text-primary);">May 2026</span>
+          </div>
+          <a href="/booking.html" class="btn btn-primary btn-sm" style="width: 100%;" id="galleryBookSimilarBtn">Book Similar Session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Masonry Photo Stream -->
+  <section class="section" id="galleryImagesSection">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <span style="font-size: 0.88rem; color: var(--text-muted);" id="imageCountLabel">Showing captures</span>
+        <span style="font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem;">
+          <span>💡 Click any image to open Fullscreen Lightbox</span>
+        </span>
+      </div>
+
+      <div class="gallery-masonry" id="galleryMasonryContainer">
+        <!-- Rendered via js/gallery.js -->
+        <div style="text-align: center; padding: 4rem; color: var(--text-muted);">
+          Loading gallery images...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-modal="true" role="dialog">
+    <div class="lightbox-header">
+      <div class="lightbox-title-wrap">
+        <h3 id="lightboxProjectTitle">Project Title</h3>
+        <p id="lightboxImageCounter">Image 1 of 6</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span style="font-size: 0.8rem; color: var(--text-muted); display: none;" id="lightboxKeyTips">Keyboard: ← Prev | → Next | Esc Close</span>
+        <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Close Lightbox (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-body" id="lightboxBody">
+      <button class="lightbox-nav-btn lightbox-prev" id="lightboxPrevBtn" title="Previous Image (Left Arrow)">‹</button>
+      
+      <div class="lightbox-img-container">
+        <img src="" alt="" class="lightbox-image" id="lightboxActiveImage">
+        <div class="lightbox-caption-bar">
+          <div class="lightbox-caption-title" id="lightboxCaptionTitle"></div>
+          <div class="lightbox-caption-text" id="lightboxCaptionText"></div>
+          <div style="font-size: 0.75rem; color: var(--accent-gold); margin-top: 0.4rem;" id="lightboxCameraGear"></div>
+        </div>
+      </div>
+
+      <button class="lightbox-nav-btn lightbox-next" id="lightboxNextBtn" title="Next Image (Right Arrow)">›</button>
+    </div>
+
+    <div class="lightbox-footer">
+      <span id="lightboxFooterLocation">Location</span>
+      <span>Swipe on mobile • Click arrows or use keyboard</span>
+      <a href="/booking.html" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.78rem;">Reserve Date</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 LensCraft Photography. All rights reserved.</p>
+        <p><a href="/portfolio.html" style="color: var(--accent-gold);">← Back to Portfolio Collections</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

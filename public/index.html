@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LensCraft — Fine Art & Editorial Photography by Alexander Vance</title>
+  <meta name="description" content="LensCraft is a luxury photography studio crafting timeless visual stories for weddings, pre-wedding destination shoots, editorial portraits, and commercial campaigns.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LensCraft — Fine Art & Editorial Photography">
+  <meta property="og:description" content="Stories captured with intention. High-end wedding, portrait, and editorial photography with real-time booking.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80">
+  
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhotographyBusiness",
+    "name": "LensCraft Photography",
+    "founder": "Alexander Vance",
+    "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "description": "Luxury fine art and editorial photography for destination weddings, pre-wedding journeys, and portraits.",
+    "priceRange": "$$$$",
+    "telephone": "+1-555-382-9401",
+    "email": "alexander.vance@lenscraft.studio",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Francisco",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo" id="headerBrandLogo">
+        LENSCRAFT <span class="logo-dot"></span>
+      </a>
+
+      <ul class="nav-links" id="mainNavLinks">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/portfolio.html">Portfolio</a></li>
+        <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Studio</a></li>
+        <li><a href="/booking.html">Booking & Rates</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="nav-admin-link">Studio Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/photo-studio.html" class="btn btn-outline btn-sm" id="navStudioCta" style="border-color: rgba(201,168,76,0.4); color: var(--accent-gold);">📸 Click Photo</a>
+        <a href="/booking.html" class="btn btn-primary btn-sm btn-header-cta" id="navBookCta">Book a Session</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="brand-logo" style="margin-bottom: 2rem;">
+      LENSCRAFT <span class="logo-dot"></span>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Photo Studio</a></li>
+      <li><a href="/booking.html">Booking & Rates</a></li>
+      <li><a href="/contact.html">Contact & Inquiries</a></li>
+      <li><a href="/admin.html">Photographer Portal</a></li>
+    </ul>
+    <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="/photo-studio.html" class="btn btn-outline" style="width: 100%; border-color: var(--accent-gold); color: var(--accent-gold);">📸 Open AI Shutter</a>
+      <a href="/booking.html" class="btn btn-primary" style="width: 100%;">Reserve Session</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="homeHero">
+    <div class="hero-background" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85');"></div>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+      <span class="hero-badge">Fine Art & Editorial Photography</span>
+      <h1 class="hero-title">Stories captured with intention.</h1>
+      <p class="hero-subtitle">
+        Documenting life's most intimate celebrations, dramatic landscapes, and nuanced portraits with architectural reverence and cinematic light.
+      </p>
+      <div class="hero-cta-group">
+        <a href="/portfolio.html" class="btn btn-primary btn-lg" id="heroExploreBtn">Explore Portfolio</a>
+        <a href="/photo-studio.html" class="btn btn-outline btn-lg" id="heroStudioBtn" style="border-color: var(--accent-gold); color: var(--accent-gold);">📸 Click Photo (AI Studio)</a>
+        <a href="/booking.html" class="btn btn-outline btn-lg" id="heroBookBtn">Book a Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Photography Section -->
+  <section class="section" id="featuredSection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Curated Collections</span>
+        <h2 class="section-title">Selected Visual Narratives</h2>
+        <p class="section-desc">
+          A glimpse into recent destination weddings, dawn pre-wedding journeys, and editorial lookbooks.
+        </p>
+      </div>
+
+      <div class="portfolio-grid" id="featuredGalleriesGrid">
+        <!-- Dynamically injected via app.js -->
+        <div style="text-align: center; grid-column: 1/-1; padding: 3rem; color: var(--text-muted);">
+          Loading curated photography collections...
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3.5rem;">
+        <a href="/portfolio.html" class="btn btn-outline" id="viewAllPortfoliosBtn">
+          View All 7 Portfolio Categories →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Investment Section -->
+  <section class="section" style="background-color: var(--bg-secondary);" id="servicesSection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Transparent Investment</span>
+        <h2 class="section-title">Crafted Photography Services</h2>
+        <p class="section-desc">
+          Every commission includes direct creative direction, master color grading, and archival high-resolution deliverables.
+        </p>
+      </div>
+
+      <div class="services-select-grid" id="homeServicesGrid">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="/booking.html" class="btn btn-primary" id="homePricingBookingBtn">
+          Check Real-Time Date Availability & Book
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="aboutSection">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; align-items: center;">
+        <div>
+          <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle);">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85" alt="Alexander Vance, Principal Photographer" style="width: 100%; aspect-ratio: 4/5; object-fit: cover;" loading="lazy">
+            <div style="position: absolute; bottom: 0; inset-inline: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(10,10,12,0.95), transparent);">
+              <h4 style="font-family: var(--font-serif); font-size: 1.25rem;">Alexander Vance</h4>
+              <p style="font-size: 0.85rem; color: var(--accent-gold);">Founder & Principal Artist, LensCraft</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-tag">The Philosophy</span>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Unforced Elegance & Masterful Light</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.2rem; font-size: 1.05rem;">
+            I believe the most extraordinary photographs are born in the quiet spaces between posed moments — the unscripted glance, the rustle of silk in an alpine breeze, or the geometry of natural sunlight casting shadows across an ancient courtyard.
+          </p>
+          <p style="color: var(--text-secondary); margin-bottom: 1.8rem; font-size: 1.05rem;">
+            With over a decade of international experience spanning European villas, Japanese shrines, and New York fashion studios, our approach pairs documentary intuition with high-fashion lighting precision.
+          </p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+            <div>
+              <span style="font-size: 2rem; font-weight: 700; color: var(--accent-gold); display: block;">12+</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Years Behind the Lens</span>
+            </div>
+            <div>
+              <span style="font-size: 2rem; font-weight: 700; color: var(--accent-gold); display: block;">240+</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Commissions Worldwide</span>
+            </div>
+          </div>
+
+          <a href="/contact.html" class="btn btn-outline" id="aboutContactBtn">Inquire About Your Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Testimonials -->
+  <section class="section" style="background-color: var(--bg-secondary);" id="testimonialsSection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Client Reflections</span>
+        <h2 class="section-title">Words from Recent Couples & Creatives</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;" id="testimonialsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Booking CTA Banner -->
+  <section class="section" style="text-align: center; background: radial-gradient(circle at 50% 50%, #1e1e28 0%, #0a0a0c 100%); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container-narrow">
+      <span class="section-tag">Reserve Your Date</span>
+      <h2 class="section-title" style="margin-bottom: 1rem;">Let’s create something timeless.</h2>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2.5rem; font-size: 1.1rem;">
+        Dates for the upcoming wedding and editorial season are reserved on a first-come basis. Use our live booking calendar to secure your slot with instant deposit confirmation.
+      </p>
+      <a href="/booking.html" class="btn btn-primary btn-lg" id="finalBookingCtaBtn">
+        Open Real-Time Booking Portal
+      </a>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>LENSCRAFT</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 320px; margin-bottom: 1.5rem;">
+            Stories captured with intention. Fine art wedding, portrait, and commercial photography worldwide.
+          </p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="https://instagram.com/lenscraft.visuals" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" id="footerInstagramLink">Instagram ↗</a>
+            <a href="https://wa.me/15553829401" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" id="footerWhatsAppLink">WhatsApp ↗</a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h5>Portfolio</h5>
+          <ul>
+            <li><a href="/portfolio.html?cat=Wedding">Wedding</a></li>
+            <li><a href="/portfolio.html?cat=Pre%20Wedding">Pre Wedding</a></li>
+            <li><a href="/portfolio.html?cat=Portrait">Portrait</a></li>
+            <li><a href="/portfolio.html?cat=Fashion">Fashion</a></li>
+            <li><a href="/portfolio.html?cat=Events">Events</a></li>
+            <li><a href="/portfolio.html?cat=Travel">Travel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h5>Studio</h5>
+          <ul>
+            <li><a href="/booking.html">Booking System</a></li>
+            <li><a href="/contact.html">Direct Contact</a></li>
+            <li><a href="/admin.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h5>Direct Inquiries</h5>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.5rem;" id="footerContactEmail">alexander.vance@lenscraft.studio</p>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;" id="footerContactPhone">+1 (555) 382-9401</p>
+          <a href="/contact.html" class="btn btn-outline btn-sm">Message Studio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 LensCraft Photography. All rights reserved.</p>
+        <p>Built with Google Gemini & Node.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Concierge Floating Button & Chat Window -->
+  <button class="ai-widget-fab" id="aiChatToggle" title="Ask LensCraft AI Studio Concierge">
+    ✨
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <span style="font-size: 1.2rem;">✨</span>
+        <div>
+          <h4 style="font-size: 0.95rem; font-weight: 600;">Studio Concierge</h4>
+          <span style="font-size: 0.72rem; color: var(--accent-gold);">Powered by Google Gemini</span>
+        </div>
+      </div>
+      <button class="lightbox-close-btn" id="aiChatClose" style="font-size: 1.2rem; padding: 0.2rem;">✕</button>
+    </div>
+
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="ai-msg bot">
+        Welcome to LensCraft. I am Alexander's AI Concierge. How can I assist you with exploring our photography galleries, reviewing package pricing, or checking calendar availability?
+        <div class="ai-chips-wrap">
+          <button class="ai-chip-btn" data-query="Take me to the AI Photo Studio to click photo">📸 Click Photo in AI Studio</button>
+          <button class="ai-chip-btn" data-query="Show me wedding photography">Wedding galleries</button>
+          <button class="ai-chip-btn" data-query="What photography services do you offer?">Services & rates</button>
+          <button class="ai-chip-btn" data-query="How does the booking process work?">Booking process</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="ai-chat-input-area" id="aiChatForm">
+      <input type="text" class="form-input" id="aiChatInput" placeholder="Ask about services, dates, or style..." style="padding: 0.6rem 0.8rem; font-size: 0.88rem;" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.6rem 1rem;">Send</button>
+    </form>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

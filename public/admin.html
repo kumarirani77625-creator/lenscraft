@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Portal — LensCraft Administration</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      margin-bottom: 0.4rem;
+    }
+    .admin-nav-item:hover {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .admin-nav-item.active {
+      background-color: var(--accent-gold-dim);
+      color: var(--accent-gold);
+      border-left: 3px solid var(--accent-gold);
+    }
+    .admin-view-panel {
+      display: none;
+    }
+    .admin-view-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-primary);">
+
+  <!-- LOGIN MODAL / VIEW (Shown if not logged in) -->
+  <div id="adminLoginSection" style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem;">
+    <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 3rem; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div class="brand-logo" style="justify-content: center; margin-bottom: 0.5rem;">
+          LENSCRAFT <span class="logo-dot"></span>
+        </div>
+        <h2 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500;">Studio Management</h2>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">Restricted to Alexander Vance & Studio Staff</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Administrator Email</label>
+          <input type="email" class="form-input" id="loginEmail" value="alexander.vance@lenscraft.studio" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" class="form-input" id="loginPassword" value="lenscraft2026" required>
+        </div>
+
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          Demo default credentials: <code style="color: var(--accent-gold);">alexander.vance@lenscraft.studio</code> / <code style="color: var(--accent-gold);">lenscraft2026</code>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btnLoginSubmit">
+          Authenticate & Enter Studio Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED DASHBOARD LAYOUT -->
+  <div id="adminDashboardLayout" class="admin-layout" style="display: none;">
+    
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem;">
+        <a href="/" class="brand-logo" style="font-size: 1.15rem;">
+          LENSCRAFT <span class="logo-dot"></span>
+        </a>
+      </div>
+
+      <nav style="display: flex; flex-direction: column; height: calc(100vh - 180px); justify-content: space-between;">
+        <div>
+          <div class="admin-nav-item active" data-tab="overview">
+            <span>📊</span> Overview & Metrics
+          </div>
+          <div class="admin-nav-item" data-tab="bookings">
+            <span>📅</span> Bookings & Schedule
+          </div>
+          <div class="admin-nav-item" data-tab="calendar">
+            <span>🚫</span> Block Dates / Travel
+          </div>
+          <div class="admin-nav-item" data-tab="portfolio">
+            <span>🖼️</span> Portfolio & Uploads
+          </div>
+          <div class="admin-nav-item" data-tab="services">
+            <span>💎</span> Services & Pricing
+          </div>
+          <div class="admin-nav-item" data-tab="inquiries">
+            <span>✉️</span> Client Inquiries
+          </div>
+        </div>
+
+        <div>
+          <div style="padding: 1rem; background: var(--bg-card); border-radius: var(--radius-sm); margin-bottom: 1rem; border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.85rem; font-weight: 600;" id="adminUserName">Alexander Vance</div>
+            <div style="font-size: 0.75rem; color: var(--accent-gold);" id="adminUserRole">Principal Photographer</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="/" target="_blank" class="btn btn-outline btn-sm" style="flex: 1; font-size: 0.78rem;">Live Site ↗</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnAdminLogout" style="color: var(--status-error);">Exit</button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <section class="admin-view-panel active" id="tabPanelOverview">
+        <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Studio Command Overview</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Real-time booking revenue, schedule availability, and upcoming commissions.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRefreshOverview">↻ Refresh Data</button>
+        </div>
+
+        <div class="metrics-grid" id="metricsCardsGrid">
+          <div class="metric-card">
+            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Total Bookings</span>
+            <div class="metric-value" id="metricTotalBookings">—</div>
+            <span style="font-size: 0.8rem; color: var(--status-success);">Lifetime studio commissions</span>
+          </div>
+          <div class="metric-card">
+            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Confirmed / Upcoming</span>
+            <div class="metric-value" id="metricUpcomingBookings" style="color: var(--accent-gold);">—</div>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">Scheduled on calendar</span>
+          </div>
+          <div class="metric-card">
+            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Pending Reviews</span>
+            <div class="metric-value" id="metricPendingBookings" style="color: var(--status-warning);">—</div>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">Awaiting confirmation</span>
+          </div>
+          <div class="metric-card">
+            <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.05em;">Deposit Revenue Settled</span>
+            <div class="metric-value" id="metricTotalRevenue" style="color: var(--status-success);">—</div>
+            <span style="font-size: 0.8rem; color: var(--text-secondary);">Through payment integration</span>
+          </div>
+        </div>
+
+        <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 1rem;">Recent Booking Reservations</h3>
+        <div class="data-table-wrap">
+          <table class="data-table" id="recentBookingsTable">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Shoot Date</th>
+                <th>Location</th>
+                <th>Deposit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentBookingsTbody">
+              <tr><td colspan="7" style="text-align: center;">Loading bookings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: ALL BOOKINGS -->
+      <section class="admin-view-panel" id="tabPanelBookings">
+        <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Commission Bookings</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage shoot status, view client contracts, and handle cancellations or refunds.</p>
+          </div>
+          <div style="display: flex; gap: 0.8rem;">
+            <select class="form-select" id="filterBookingStatus" style="width: auto; font-size: 0.85rem; padding: 0.5rem 1rem;">
+              <option value="">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table" id="fullBookingsTable">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Client & Contact</th>
+                <th>Service Package</th>
+                <th>Date & Time</th>
+                <th>Location</th>
+                <th>Deposit Settled</th>
+                <th>Booking Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fullBookingsTbody">
+              <!-- Rendered via js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CALENDAR & DATE BLOCKING -->
+      <section class="admin-view-panel" id="tabPanelCalendar">
+        <div style="margin-bottom: 2rem;">
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Availability & Date Blocking</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Block dates for personal travel, vacation, or studio maintenance to prevent double-bookings.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <!-- Block Date Form -->
+          <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 1rem;">Block Out a Date</h3>
+            <form id="blockDateForm">
+              <div class="form-group">
+                <label class="form-label" for="blockDateInput">Date to Block (YYYY-MM-DD) *</label>
+                <input type="date" class="form-input" id="blockDateInput" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="blockReasonInput">Reason / Category</label>
+                <select class="form-select" id="blockReasonInput">
+                  <option value="Vacation">Vacation / Off-duty</option>
+                  <option value="Personal Event">Personal Event</option>
+                  <option value="Destination Travel">Destination Travel (International)</option>
+                  <option value="Fully Booked">Fully Booked (Private Off-site)</option>
+                  <option value="Studio Maintenance">Studio Maintenance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="blockNotesInput">Internal Notes (Optional)</label>
+                <input type="text" class="form-input" id="blockNotesInput" placeholder="e.g. Flight to Amalfi Coast">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Block Date on Public Calendar
+              </button>
+            </form>
+          </div>
+
+          <!-- Currently Blocked Dates List -->
+          <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 1rem;">Currently Blocked Dates</h3>
+            <div id="blockedDatesList" style="display: flex; flex-direction: column; gap: 0.8rem; max-height: 400px; overflow-y: auto;">
+              <!-- Rendered via js/admin.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PORTFOLIO & UPLOADS -->
+      <section class="admin-view-panel" id="tabPanelPortfolio">
+        <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Portfolio & Galleries</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Create new galleries, upload photos, and update cover images.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenNewGalleryModal">+ Create New Gallery</button>
+        </div>
+
+        <div class="portfolio-grid" id="adminGalleriesGrid">
+          <!-- Rendered via js/admin.js -->
+        </div>
+      </section>
+
+      <!-- TAB 5: SERVICES & PRICING -->
+      <section class="admin-view-panel" id="tabPanelServices">
+        <div style="margin-bottom: 2rem;">
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Commission Packages & Rates</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Update service pricing, shoot durations, and deliverables.</p>
+        </div>
+
+        <div class="services-select-grid" id="adminServicesGrid">
+          <!-- Rendered via js/admin.js -->
+        </div>
+      </section>
+
+      <!-- TAB 6: INQUIRIES -->
+      <section class="admin-view-panel" id="tabPanelInquiries">
+        <div style="margin-bottom: 2rem;">
+          <h1 style="font-family: var(--font-serif); font-size: 1.8rem;">Direct Inquiries</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Messages submitted via the contact form.</p>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date Received</th>
+                <th>Client Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Service Interest</th>
+                <th>Message Content</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTbody">
+              <!-- Rendered via js/admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: ADD NEW GALLERY -->
+  <div class="lightbox-modal" id="adminGalleryModal" style="background: rgba(5,5,7,0.85);">
+    <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); max-width: 600px; width: 90%; margin: auto; padding: 2rem; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3 style="font-family: var(--font-serif); font-size: 1.3rem;">Create New Portfolio Gallery</h3>
+        <button class="lightbox-close-btn" id="btnCloseGalleryModal" style="font-size: 1.4rem;">✕</button>
+      </div>
+
+      <form id="newGalleryForm">
+        <div class="form-group">
+          <label class="form-label" for="galTitle">Gallery Title *</label>
+          <input type="text" class="form-input" id="galTitle" placeholder="e.g. Kyoto Golden Hour" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="galCategory">Category *</label>
+            <select class="form-select" id="galCategory" required>
+              <option value="Wedding">Wedding</option>
+              <option value="Pre Wedding">Pre Wedding</option>
+              <option value="Portrait">Portrait</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Events">Events</option>
+              <option value="Travel">Travel</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="galLocation">Location</label>
+            <input type="text" class="form-input" id="galLocation" placeholder="e.g. Kyoto, Japan">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="galCoverUrl">Cover Image URL *</label>
+          <input type="url" class="form-input" id="galCoverUrl" placeholder="https://images.unsplash.com/..." required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="galDescription">Description Narrative</label>
+          <textarea class="form-textarea" id="galDescription" rows="3" placeholder="Brief backstory about the shoot..."></textarea>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+          <input type="checkbox" id="galFeatured" checked>
+          <label for="galFeatured" style="font-size: 0.88rem; color: var(--text-secondary);">Feature on Homepage</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Gallery Collection</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

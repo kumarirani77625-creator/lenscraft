@@ -1,0 +1,10 @@
+{
+  "name": "LensCraft",
+  "description": "Professional photography portfolio, AI photo shoot studio with camera shutter, real-time booking platform, and admin dashboard.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

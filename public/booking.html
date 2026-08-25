@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Session — LensCraft Real-Time Booking Portal</title>
+  <meta name="description" content="Reserve your photography session with Alexander Vance. Choose services, check live calendar availability, and confirm your reservation with deposit protection.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo">
+        LENSCRAFT <span class="logo-dot"></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/portfolio.html">Portfolio</a></li>
+        <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Studio</a></li>
+        <li><a href="/booking.html" class="active">Booking & Rates</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="nav-admin-link">Studio Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/photo-studio.html" class="btn btn-outline btn-sm" style="border-color: rgba(201,168,76,0.4); color: var(--accent-gold);">📸 Click Photo</a>
+        <a href="/booking.html" class="btn btn-primary btn-sm btn-header-cta">Book a Session</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="brand-logo" style="margin-bottom: 2rem;">
+      LENSCRAFT <span class="logo-dot"></span>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Photo Studio</a></li>
+      <li><a href="/booking.html" class="active">Booking & Rates</a></li>
+      <li><a href="/contact.html">Contact & Inquiries</a></li>
+      <li><a href="/admin.html">Photographer Portal</a></li>
+    </ul>
+    <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="/photo-studio.html" class="btn btn-outline" style="width: 100%; border-color: var(--accent-gold); color: var(--accent-gold);">📸 Open AI Shutter</a>
+      <a href="/booking.html" class="btn btn-primary" style="width: 100%;">Reserve Session</a>
+    </div>
+  </nav>
+
+  <!-- Booking Main Section -->
+  <section class="section" style="padding-top: 8.5rem; padding-bottom: 6rem; background: radial-gradient(circle at 50% 0%, #171722 0%, #0a0a0c 75%); min-height: 90vh;">
+    <div class="container-narrow">
+      
+      <div class="section-header" style="margin-bottom: 2.5rem;">
+        <span class="section-tag">Direct Studio Reservation</span>
+        <h1 class="section-title">Schedule Your Session</h1>
+        <p class="section-desc">
+          Select your commission service, choose an open date on our live schedule, and secure your booking with our integrated deposit layer.
+        </p>
+      </div>
+
+      <!-- 7-Step Booking Wizard Card -->
+      <div class="booking-wizard" id="bookingWizard">
+        
+        <!-- Step Progress Indicator -->
+        <div class="wizard-progress">
+          <div class="wizard-progress-bar" id="wizardProgressBar" style="width: 0%;"></div>
+          
+          <div class="wizard-step-node active" id="nodeStep1" title="Service">1</div>
+          <div class="wizard-step-node" id="nodeStep2" title="Date">2</div>
+          <div class="wizard-step-node" id="nodeStep3" title="Time">3</div>
+          <div class="wizard-step-node" id="nodeStep4" title="Details">4</div>
+          <div class="wizard-step-node" id="nodeStep5" title="Review">5</div>
+          <div class="wizard-step-node" id="nodeStep6" title="Payment">6</div>
+          <div class="wizard-step-node" id="nodeStep7" title="Confirmation">✓</div>
+        </div>
+
+        <form id="bookingForm" onsubmit="return false;">
+          
+          <!-- STEP 1: CHOOSE SERVICE -->
+          <div class="wizard-step-content active" id="step1Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 1: Select Photography Commission</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Choose the package that aligns with your celebration, campaign, or portrait requirements.
+            </p>
+
+            <div class="services-select-grid" id="bookingServicesOptions">
+              <!-- Dynamically populated via booking.js -->
+              <div style="padding: 2rem; color: var(--text-muted); text-align: center; grid-column: 1/-1;">
+                Loading available service collections...
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+              <button type="button" class="btn btn-primary" id="btnNextToDate">
+                Continue to Date Selection →
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: CHOOSE DATE -->
+          <div class="wizard-step-content" id="step2Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 2: Choose Event Date</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Our live calendar checks for photographer availability, travel blockouts, and existing bookings in real time.
+            </p>
+
+            <div class="calendar-widget">
+              <div class="calendar-header">
+                <button type="button" class="btn btn-ghost btn-sm" id="calPrevMonthBtn">‹ Prev Month</button>
+                <h4 id="calMonthYearTitle" style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-primary);">September 2026</h4>
+                <button type="button" class="btn btn-ghost btn-sm" id="calNextMonthBtn">Next Month ›</button>
+              </div>
+
+              <div class="calendar-grid" id="bookingCalendarGrid">
+                <!-- Injected via availability.js -->
+              </div>
+
+              <!-- Legend -->
+              <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-secondary); flex-wrap: wrap;">
+                <span style="display: flex; align-items: center; gap: 0.4rem;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: var(--bg-card); border: 1px solid var(--border-subtle);"></span> Available
+                </span>
+                <span style="display: flex; align-items: center; gap: 0.4rem;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: var(--accent-gold);"></span> Selected
+                </span>
+                <span style="display: flex; align-items: center; gap: 0.4rem;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: rgba(239, 68, 68, 0.2);"></span> Blocked / Travel
+                </span>
+                <span style="display: flex; align-items: center; gap: 0.4rem;">
+                  <span style="width: 10px; height: 10px; border-radius: 2px; background: rgba(245, 158, 11, 0.2);"></span> Fully Booked
+                </span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.9rem; color: var(--text-secondary);">Selected Date:</span>
+              <strong id="selectedDateDisplay" style="color: var(--accent-gold); font-size: 1.05rem;">Please click a date above</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline" id="btnBackToService">← Back</button>
+              <button type="button" class="btn btn-primary" id="btnNextToTime">Continue to Time Slots →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: CHOOSE TIME -->
+          <div class="wizard-step-content" id="step3Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 3: Select Time Window</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Available start times calibrated for optimal natural and golden-hour lighting.
+            </p>
+
+            <div id="timeSlotsLoading" style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+              Verifying real-time studio schedule...
+            </div>
+
+            <div class="time-slots-grid" id="bookingTimeSlotsContainer">
+              <!-- Rendered via availability.js -->
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline" id="btnBackToDate">← Back to Calendar</button>
+              <button type="button" class="btn btn-primary" id="btnNextToClient">Continue to Client Details →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: CLIENT DETAILS -->
+          <div class="wizard-step-content" id="step4Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 4: Client & Venue Details</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Please provide your contact information and shoot location.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="clientFullName">Full Name *</label>
+                <input type="text" class="form-input" id="clientFullName" placeholder="e.g. Elena Rostova" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="clientEmail">Email Address *</label>
+                <input type="email" class="form-input" id="clientEmail" placeholder="e.g. elena@example.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="clientPhone">Phone Number *</label>
+                <input type="tel" class="form-input" id="clientPhone" placeholder="+1 (555) 000-0000" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="eventLocation">Event Location / Venue Address *</label>
+                <input type="text" class="form-input" id="eventLocation" placeholder="e.g. Villa Cimbrone, Ravello or Studio Address" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="clientMessage">Special Requests, Notes, or Shot List (Optional)</label>
+              <textarea class="form-textarea" id="clientMessage" rows="3" placeholder="Tell us about your aesthetic preferences, guest count, dress style, or unique timing details..."></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+              <button type="button" class="btn btn-outline" id="btnBackToTime">← Back to Time</button>
+              <button type="button" class="btn btn-primary" id="btnNextToReview">Review Booking Details →</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: REVIEW BOOKING -->
+          <div class="wizard-step-content" id="step5Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 5: Review Session Details</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Confirm your reservation specifics and deposit investment before proceeding to payment.
+            </p>
+
+            <div class="review-summary-card">
+              <div class="review-item">
+                <span class="review-item-label">Commission Package:</span>
+                <span class="review-item-value" id="revServiceTitle">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Reserved Date:</span>
+                <span class="review-item-value" id="revEventDate">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Time Window:</span>
+                <span class="review-item-value" id="revTimeWindow">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Shoot Location:</span>
+                <span class="review-item-value" id="revLocation">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Client Name:</span>
+                <span class="review-item-value" id="revClientName">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Client Contact:</span>
+                <span class="review-item-value" id="revClientContact">—</span>
+              </div>
+              <div class="review-item">
+                <span class="review-item-label">Total Commission Investment:</span>
+                <span class="review-item-value" id="revTotalPrice">—</span>
+              </div>
+              <div class="review-item review-total">
+                <span>Required Reservation Deposit (30%):</span>
+                <span id="revDepositPrice" style="color: var(--accent-gold);">—</span>
+              </div>
+            </div>
+
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5;">
+              🔒 Double-Booking Protection: When you proceed, our backend verifies live schedule isolation and reserves your date atomically.
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <button type="button" class="btn btn-outline" id="btnBackToClient">← Edit Details</button>
+              <button type="button" class="btn btn-primary" id="btnNextToPayment">Proceed to Secure Deposit →</button>
+            </div>
+          </div>
+
+          <!-- STEP 6: PAYMENT -->
+          <div class="wizard-step-content" id="step6Content">
+            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem;">Step 6: Secure Deposit Payment</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Secure payment integration layer. Connects seamlessly with Stripe, PayPal, and Apple Pay.
+            </p>
+
+            <div class="payment-card-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
+                <div>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Deposit Amount Due</span>
+                  <div style="font-size: 1.8rem; font-weight: 700; color: var(--accent-gold);" id="payDepositDisplay">$960.00 USD</div>
+                </div>
+                <span class="badge badge-success">256-Bit Encrypted</span>
+              </div>
+
+              <!-- Payment Method Selector -->
+              <div class="form-group">
+                <label class="form-label">Payment Method</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                  <button type="button" class="btn btn-primary btn-sm" id="payMethodCard" style="border-radius: var(--radius-sm);">Credit / Debit Card</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="payMethodApple" style="border-radius: var(--radius-sm);">Apple Pay / GPay</button>
+                </div>
+              </div>
+
+              <!-- Card Inputs (Simulation/Gateway Form) -->
+              <div id="cardFieldsContainer">
+                <div class="form-group">
+                  <label class="form-label" for="cardNumber">Card Number</label>
+                  <input type="text" class="form-input" id="cardNumber" placeholder="4242 •••• •••• 4242" value="4242 4242 4242 4242">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="cardExpiry">Expiration</label>
+                    <input type="text" class="form-input" id="cardExpiry" placeholder="MM/YY" value="12/28">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cardCvc">CVC / Security Code</label>
+                    <input type="text" class="form-input" id="cardCvc" placeholder="CVC" value="888">
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 1rem; padding: 0.85rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--text-secondary);">
+                ℹ️ Sandbox Payment Layer Active: Test credentials prefilled for live instant verification.
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <button type="button" class="btn btn-outline" id="btnBackToReview">← Back to Review</button>
+              <button type="button" class="btn btn-primary btn-lg" id="btnSubmitPayment">
+                Authorize Deposit & Confirm Reservation
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 7: CONFIRMATION -->
+          <div class="wizard-step-content" id="step7Content">
+            <div class="confirmation-box">
+              <div class="confirmation-icon">✓</div>
+              <h2 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.5rem;">Session Confirmed</h2>
+              <p style="color: var(--text-secondary); max-width: 540px; margin: 0 auto;">
+                Your session is locked in our studio master calendar. A detailed confirmation receipt has been dispatched to your email.
+              </p>
+
+              <div>
+                <span class="confirmation-code" id="confBookingId">LC-20260920-8812</span>
+              </div>
+
+              <div class="review-summary-card" style="text-align: left; max-width: 540px; margin: 1.5rem auto;">
+                <div class="review-item">
+                  <span class="review-item-label">Package:</span>
+                  <span class="review-item-value" id="confService">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item-label">Date & Time:</span>
+                  <span class="review-item-value" id="confDateTime">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item-label">Location:</span>
+                  <span class="review-item-value" id="confLocation">—</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-item-label">Deposit Settled:</span>
+                  <span class="review-item-value" id="confDeposit" style="color: var(--status-success);">Paid & Verified</span>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" id="btnDownloadIcs">📅 Add to Calendar (.ics)</button>
+                <a href="/portfolio.html" class="btn btn-primary">Return to Portfolio</a>
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 LensCraft Photography. All rights reserved.</p>
+        <p><a href="/" style="color: var(--accent-gold);">← Back to Homepage</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/availability.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

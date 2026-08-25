@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Photo Studio — Click Photo with Gemini | LensCraft</title>
+  <meta name="description" content="Step into Alexander Vance's virtual studio camera. Click photos with live viewfinder, editorial lighting, Leica lens presets, and Gemini AI artistic director.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Studio Camera Layout & Viewfinder Styling */
+    .studio-page {
+      padding-top: 6.5rem;
+      padding-bottom: 5rem;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+    }
+    
+    .studio-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+    
+    @media (max-width: 1024px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Viewfinder Container */
+    .viewfinder-card {
+      background-color: #0d0d11;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    
+    .viewfinder-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      background-color: #14141c;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    
+    .viewfinder-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      background-color: #050508;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    @media (max-width: 640px) {
+      .viewfinder-stage {
+        aspect-ratio: 1/1;
+      }
+    }
+    
+    .viewfinder-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* mirror selfie */
+    }
+    
+    .viewfinder-video.unmirrored {
+      transform: none;
+    }
+    
+    /* Optical Grid Overlays */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    
+    .grid-overlay.active {
+      display: block;
+    }
+    
+    .grid-thirds {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .grid-thirds div {
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+    }
+    
+    .focus-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 4px;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .focus-reticle::before,
+    .focus-reticle::after {
+      content: '';
+      position: absolute;
+      background-color: var(--accent-gold);
+    }
+    .focus-reticle::before {
+      top: 50%;
+      left: -8px;
+      right: -8px;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+    .focus-reticle::after {
+      left: 50%;
+      top: -8px;
+      bottom: -8px;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+
+    /* Flash screen effect */
+    .shutter-flash {
+      position: absolute;
+      inset: 0;
+      background-color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.05s ease-out;
+      z-index: 50;
+    }
+    .shutter-flash.flashing {
+      opacity: 0.95;
+      transition: none;
+    }
+
+    /* Telemetry Bar */
+    .telemetry-bar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      background-color: #121218;
+      border-top: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent-gold);
+    }
+
+    .telemetry-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .telemetry-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Big Tactile Shutter Button */
+    .shutter-control-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1.5rem 1rem;
+      background: linear-gradient(to bottom, #161620, #0d0d12);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .shutter-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e6c875 0%, #c9a84c 60%, #8f742e 100%);
+      border: 4px solid #2a2a38;
+      box-shadow: 0 0 0 2px var(--accent-gold), 0 8px 24px rgba(201, 168, 76, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a0a0c;
+      font-size: 1.8rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      user-select: none;
+    }
+    .shutter-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px var(--accent-gold), 0 10px 28px rgba(201, 168, 76, 0.5);
+    }
+    .shutter-btn:active {
+      transform: scale(0.94);
+      box-shadow: 0 0 0 1px var(--accent-gold), 0 4px 12px rgba(201, 168, 76, 0.2);
+    }
+
+    /* Control Panel Cards */
+    .studio-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .panel-section-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .style-chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .style-chip {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .style-chip strong {
+      color: var(--text-primary);
+      font-size: 0.84rem;
+    }
+    .style-chip:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+    .style-chip.active {
+      background-color: rgba(201, 168, 76, 0.12);
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+    .style-chip.active strong {
+      color: var(--accent-gold);
+    }
+
+    /* Result Review Modal / Overlay */
+    .result-view-wrap {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    .result-view-wrap.active {
+      display: block;
+    }
+
+    .critique-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(201, 168, 76, 0.15);
+      color: var(--accent-gold);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo" id="headerBrandLogo">
+        LENSCRAFT <span class="logo-dot"></span>
+      </a>
+
+      <ul class="nav-links" id="mainNavLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/portfolio.html">Portfolio</a></li>
+        <li><a href="/photo-studio.html" class="active" style="color: var(--accent-gold); font-weight: 600;">📸 AI Studio</a></li>
+        <li><a href="/booking.html">Booking & Rates</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="nav-admin-link">Studio Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/booking.html" class="btn btn-primary btn-sm btn-header-cta">Book a Session</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="brand-logo" style="margin-bottom: 2rem;">
+      LENSCRAFT <span class="logo-dot"></span>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio.html">Portfolio</a></li>
+      <li><a href="/photo-studio.html" class="active" style="color: var(--accent-gold);">📸 AI Photo Studio</a></li>
+      <li><a href="/booking.html">Booking & Rates</a></li>
+      <li><a href="/contact.html">Contact & Inquiries</a></li>
+      <li><a href="/admin.html">Photographer Portal</a></li>
+    </ul>
+    <div style="margin-top: 2rem;">
+      <a href="/booking.html" class="btn btn-primary" style="width: 100%;">Reserve Session</a>
+    </div>
+  </nav>
+
+  <!-- Studio Main Content -->
+  <main class="studio-page">
+    <div class="container">
+      
+      <div class="studio-header">
+        <span class="hero-badge">Gemini AI Studio Engine</span>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 0.6rem;">Virtual Studio Shutter</h1>
+        <p class="hero-subtitle" style="margin: 0 auto; max-width: 680px;">
+          Experience Alexander Vance's signature lighting & optical setups. Click a live camera photograph, simulate Leica optics, or compose high-fashion fine art powered by Google Gemini.
+        </p>
+      </div>
+
+      <!-- Mode Selector Tabs -->
+      <div style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-sm studio-mode-tab" data-mode="camera" id="tabCameraMode">
+          📸 Live Camera Viewfinder
+        </button>
+        <button class="btn btn-outline btn-sm studio-mode-tab" data-mode="prompt" id="tabPromptMode">
+          ✨ AI Creative Shoot
+        </button>
+        <button class="btn btn-outline btn-sm studio-mode-tab" data-mode="upload" id="tabUploadMode">
+          📤 Upload & Critique
+        </button>
+      </div>
+
+      <!-- Main Studio Interactive Area -->
+      <div class="studio-grid" id="studioMainGrid">
+        
+        <!-- Left: Live Viewfinder & Shutter -->
+        <div class="viewfinder-card">
+          <!-- Viewfinder Top Bar -->
+          <div class="viewfinder-topbar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span id="cameraStatusIndicator" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #22c55e;"></span>
+              <span id="viewfinderModeLabel">VIEWFINDER: LIVE 60FPS</span>
+            </div>
+            <div style="display: flex; gap: 0.8rem;">
+              <button id="toggleGridBtn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem;" title="Toggle Rule of Thirds Grid">
+                📐 Grid
+              </button>
+              <button id="toggleMirrorBtn" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.8rem;" title="Mirror Flip">
+                🔄 Flip
+              </button>
+            </div>
+          </div>
+
+          <!-- Viewfinder Stage -->
+          <div class="viewfinder-stage" id="viewfinderStage">
+            <!-- Video feed from webcam -->
+            <video id="cameraVideo" class="viewfinder-video" autoplay playsinline muted></video>
+            
+            <!-- Snapshot Canvas (Hidden during stream, used for capture) -->
+            <canvas id="captureCanvas" style="display: none;"></canvas>
+
+            <!-- Creative Shoot / Upload Preview Container -->
+            <img id="stagePreviewImage" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" alt="Preview" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+
+            <!-- Optical Grid Overlay -->
+            <div class="grid-overlay active" id="gridOverlay">
+              <div class="grid-thirds">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+              </div>
+            </div>
+
+            <!-- Focus Reticle Box -->
+            <div class="focus-reticle" id="focusReticle"></div>
+
+            <!-- Shutter Flash Animation -->
+            <div class="shutter-flash" id="shutterFlash"></div>
+
+            <!-- Countdown Overlay -->
+            <div id="countdownOverlay" style="display: none; position: absolute; font-size: 6rem; font-family: var(--font-serif); font-weight: 700; color: var(--accent-gold); text-shadow: 0 4px 20px rgba(0,0,0,0.8); z-index: 40;">
+              3
+            </div>
+
+            <!-- Prompt Mode Input Box (Overlayed when in Prompt Mode) -->
+            <div id="promptModeOverlay" style="display: none; position: absolute; inset: 0; background: rgba(10, 10, 14, 0.85); backdrop-filter: blur(8px); padding: 2rem; display: flex; flex-direction: column; justify-content: center; z-index: 30;">
+              <h3 style="font-family: var(--font-serif); color: var(--text-primary); font-size: 1.3rem; margin-bottom: 0.5rem;">Compose Your Vision</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.2rem;">Describe your subject, mood, location, and styling for Alexander Vance's AI studio lens:</p>
+              <textarea id="aiShootPrompt" class="form-input" rows="3" placeholder="e.g., Haute couture model in gold silk dress walking along vintage Parisian stone bridge at blue hour..." style="resize: none; margin-bottom: 1rem;"></textarea>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="ai-chip-btn" data-fill="Bride under antique cathedral archway with long sheer lace veil in morning sunbeams">👰 Cathedral Bride</button>
+                <button class="ai-chip-btn" data-fill="Editorial studio portrait of creative director with dramatic chiaroscuro window shadows">👤 Chiaroscuro Portrait</button>
+                <button class="ai-chip-btn" data-fill="Couple embraced on wooden Riva boat cruising Lake Como at golden hour">⛵ Lake Como Romantic</button>
+              </div>
+            </div>
+
+            <!-- Upload Mode Box -->
+            <div id="uploadModeOverlay" style="display: none; position: absolute; inset: 0; background: rgba(10, 10, 14, 0.9); padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 30; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-gold);">📷</div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.2rem; margin-bottom: 0.5rem;">Upload Photograph for Master Critique</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 360px; margin-bottom: 1.5rem;">
+                Select a photo from your device. Gemini AI will analyze lighting, composition, and apply fine-art grade.
+              </p>
+              <label class="btn btn-outline" style="cursor: pointer;">
+                Choose Image File
+                <input type="file" id="fileUploadInput" accept="image/jpeg,image/png,image/webp" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <!-- Camera Telemetry Readout -->
+          <div class="telemetry-bar">
+            <div class="telemetry-item">
+              <span class="telemetry-label">LENS</span>
+              <span id="telemetryLens">50mm f/0.95</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">APERTURE</span>
+              <span id="telemetryAperture">f/1.2</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">SHUTTER</span>
+              <span id="telemetryShutter">1/500s</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">ISO</span>
+              <span id="telemetryIso">100</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">METERING</span>
+              <span>EVALUATIVE</span>
+            </div>
+          </div>
+
+          <!-- Tactile Shutter Controls -->
+          <div class="shutter-control-wrap">
+            <button id="timerSelectBtn" class="btn btn-ghost btn-sm" title="Self-Timer (Off / 3s / 5s)">
+              ⏱️ <span id="timerLabel">Instant</span>
+            </button>
+
+            <button id="mainShutterBtn" class="shutter-btn" title="Click Photo (Spacebar or Click)">
+              📸
+            </button>
+
+            <button id="cameraSwitchBtn" class="btn btn-ghost btn-sm" title="Switch Video Device">
+              🎥 <span id="cameraSwitchLabel">Camera</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Studio Lighting, Lens & Style Director -->
+        <div class="studio-panel">
+          <div class="panel-section-title">
+            <span>Aesthetic Preset</span>
+            <span style="font-size: 0.75rem; color: var(--accent-gold);">Alexander Vance LUTs</span>
+          </div>
+
+          <div class="style-chip-grid" id="stylePresetsGrid">
+            <div class="style-chip active" data-style="editorial_vogue">
+              <strong>Vogue Editorial</strong>
+              <span>Clean strobe, modern luxury</span>
+            </div>
+            <div class="style-chip" data-style="cinematic_chiaroscuro">
+              <strong>Chiaroscuro</strong>
+              <span>Caravaggio deep shadows</span>
+            </div>
+            <div class="style-chip" data-style="amalfi_golden_hour">
+              <strong>Amalfi Golden Hour</strong>
+              <span>Warm Mediterranean haze</span>
+            </div>
+            <div class="style-chip" data-style="leica_monochrome">
+              <strong>Leica B&W</strong>
+              <span>Tri-X 400 silver grain</span>
+            </div>
+            <div class="style-chip" data-style="tuscan_vintage">
+              <strong>Tuscan Film</strong>
+              <span>Warm terracotta tones</span>
+            </div>
+            <div class="style-chip" data-style="paris_couture">
+              <strong>Paris Couture</strong>
+              <span>Haute fashion runway</span>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" style="font-size: 0.82rem;">Camera & Optical System</label>
+            <select class="form-input form-select" id="gearSelect" style="font-size: 0.85rem;">
+              <option value="Leica M11 + 50mm Noctilux f/0.95" selected>Leica M11 + 50mm Noctilux f/0.95 (Dreamy Bokeh)</option>
+              <option value="Hasselblad H6D-100c + 100mm f/2.2">Hasselblad H6D-100c Medium Format (Archival)</option>
+              <option value="Sony A1 + 85mm f/1.4 GM">Sony A1 + 85mm f/1.4 GM (Razor Eye Sharpness)</option>
+              <option value="Contax 645 + Zeiss 80mm f/2">Contax 645 + Zeiss 80mm f/2 (Analog Film Look)</option>
+              <option value="Leica Q3 + 28mm Summilux f/1.7">Leica Q3 + 28mm Summilux f/1.7 (Environmental)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" style="font-size: 0.82rem;">Studio Lighting Setup</label>
+            <select class="form-input form-select" id="lightingSelect" style="font-size: 0.85rem;">
+              <option value="Chiaroscuro Window Light" selected>Chiaroscuro Natural North Window</option>
+              <option value="Golden Hour Backlit Rim">Golden Hour Backlit Sun Rim + Silk Bounce</option>
+              <option value="Rembrandt 45° Key + Velvet Grid">Rembrandt 45° Key + Velvet Grid</option>
+              <option value="High-Fashion Strobe & Parabolic Reflector">High-Fashion Strobe & Parabolic Reflector</option>
+              <option value="Diffused Nordic Softbox">Diffused Nordic Overcast Ambient</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label" style="font-size: 0.82rem;">Aspect Ratio</label>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem;">
+              <button class="btn btn-outline btn-sm ratio-btn active" data-ratio="3:4" style="padding: 0.4rem 0.2rem; font-size: 0.75rem;">3:4</button>
+              <button class="btn btn-outline btn-sm ratio-btn" data-ratio="1:1" style="padding: 0.4rem 0.2rem; font-size: 0.75rem;">1:1</button>
+              <button class="btn btn-outline btn-sm ratio-btn" data-ratio="4:3" style="padding: 0.4rem 0.2rem; font-size: 0.75rem;">4:3</button>
+              <button class="btn btn-outline btn-sm ratio-btn" data-ratio="16:9" style="padding: 0.4rem 0.2rem; font-size: 0.75rem;">16:9</button>
+            </div>
+          </div>
+
+          <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1rem; font-size: 0.82rem; color: var(--text-secondary);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--accent-gold); font-weight: 600; margin-bottom: 0.35rem;">
+              <span>✨</span> Gemini Multimodal Photography
+            </div>
+            When you click the shutter, Gemini analyzes your shot in real-time, grades the tonality to match Alexander's master portfolio, and calculates a technical critique score.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Result & AI Director Critique Section (Revealed after Shutter Click) -->
+      <div class="result-view-wrap" id="resultViewWrap" style="margin-top: 3.5rem;">
+        <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span class="section-tag">Captured Masterframe</span>
+              <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 0.2rem;">Studio Shutter Results</h2>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <button id="downloadResultBtn" class="btn btn-primary btn-sm">
+                💾 Download High-Res Capture
+              </button>
+              <button id="retakeBtn" class="btn btn-outline btn-sm">
+                🔄 Click Another Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+          
+          <!-- Rendered Image View -->
+          <div style="background-color: #0c0c10; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; position: relative;">
+            <img id="resultImage" src="" alt="Studio Captured Photograph" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;">
+            
+            <!-- Watermark Exif Tag -->
+            <div style="position: absolute; bottom: 1rem; left: 1rem; right: 1rem; background: rgba(10, 10, 14, 0.85); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">
+              <div>
+                <span style="color: var(--accent-gold); font-weight: 600; display: block;">LENSCRAFT STUDIO</span>
+                <span id="resultExifGear" style="color: var(--text-secondary);">Leica M11 • 50mm f/0.95</span>
+              </div>
+              <div style="text-align: right;">
+                <span id="resultExifTime" style="color: var(--text-muted);">ISO 100 • 1/500s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Director Critique Card -->
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle);">
+              <div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.3rem;">Alexander Vance AI Director</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted);">Automated Fine-Art Critique</p>
+              </div>
+              <div class="critique-badge" id="overallScoreBadge">
+                ⭐ 94 / 100
+              </div>
+            </div>
+
+            <!-- Score breakdown bars -->
+            <div style="margin-bottom: 1.5rem; display: grid; gap: 0.75rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem;">
+                  <span>Lighting & Shadow Sculpting</span>
+                  <span id="scoreLighting" style="color: var(--accent-gold); font-weight: 600;">92%</span>
+                </div>
+                <div style="height: 6px; background-color: var(--bg-secondary); border-radius: 999px; overflow: hidden;">
+                  <div id="barLighting" style="width: 92%; height: 100%; background: linear-gradient(90deg, #c9a84c, #e6c875);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem;">
+                  <span>Composition & Golden Proportions</span>
+                  <span id="scoreComposition" style="color: var(--accent-gold); font-weight: 600;">95%</span>
+                </div>
+                <div style="height: 6px; background-color: var(--bg-secondary); border-radius: 999px; overflow: hidden;">
+                  <div id="barComposition" style="width: 95%; height: 100%; background: linear-gradient(90deg, #c9a84c, #e6c875);"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem;">
+                  <span>Tonal Depth & Micro-Contrast</span>
+                  <span id="scoreTonality" style="color: var(--accent-gold); font-weight: 600;">90%</span>
+                </div>
+                <div style="height: 6px; background-color: var(--bg-secondary); border-radius: 999px; overflow: hidden;">
+                  <div id="barTonality" style="width: 90%; height: 100%; background: linear-gradient(90deg, #c9a84c, #e6c875);"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Director Summary -->
+            <div style="margin-bottom: 1.5rem;">
+              <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem;">Artistic Summary</h4>
+              <p id="critiqueSummaryText" style="color: var(--text-secondary); line-height: 1.6; font-size: 0.92rem;">
+                Compelling subject engagement with balanced negative space. The directional falloff creates an elegant sense of intimacy.
+              </p>
+            </div>
+
+            <!-- Master Advice Box -->
+            <div style="background-color: var(--bg-secondary); border-left: 3px solid var(--accent-gold); padding: 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 2rem;">
+              <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--accent-gold); font-weight: 600; display: block; margin-bottom: 0.2rem;">Alexander's Directing Tip</span>
+              <p id="masterAdviceText" style="font-size: 0.88rem; color: var(--text-primary); margin: 0;">
+                Stopping down slightly to f/1.4 while maintaining natural rim light will heighten texture across the hairline.
+              </p>
+            </div>
+
+            <!-- Book this style CTA -->
+            <div style="text-align: center;">
+              <a href="/booking.html" class="btn btn-primary" style="width: 100%;" id="bookThisStyleCta">
+                Reserve a Real Session in This Aesthetic →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 LensCraft Photography. All rights reserved.</p>
+        <p><a href="/portfolio.html" style="color: var(--accent-gold);">Explore Portfolios</a> • <a href="/booking.html" style="color: var(--accent-gold);">Live Booking</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Audio Synthesizer & Camera Logic Script -->
+  <script src="/js/app.js"></script>
+  <script src="/js/photoStudio.js"></script>
+</body>
+</html>

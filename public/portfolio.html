@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — LensCraft Photography Collections</title>
+  <meta name="description" content="Explore luxury photography collections across Wedding, Pre-Wedding, Portrait, Fashion, Events, Travel, and Commercial assignments.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="/" class="brand-logo">
+        LENSCRAFT <span class="logo-dot"></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Studio</a></li>
+        <li><a href="/booking.html">Booking & Rates</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="nav-admin-link">Studio Portal</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/photo-studio.html" class="btn btn-outline btn-sm" style="border-color: rgba(201,168,76,0.4); color: var(--accent-gold);">📸 Click Photo</a>
+        <a href="/booking.html" class="btn btn-primary btn-sm btn-header-cta">Book a Session</a>
+        <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="brand-logo" style="margin-bottom: 2rem;">
+      LENSCRAFT <span class="logo-dot"></span>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="/photo-studio.html" style="color: var(--accent-gold); font-weight: 600;">📸 AI Photo Studio</a></li>
+      <li><a href="/booking.html">Booking & Rates</a></li>
+      <li><a href="/contact.html">Contact & Inquiries</a></li>
+      <li><a href="/admin.html">Photographer Portal</a></li>
+    </ul>
+    <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+      <a href="/photo-studio.html" class="btn btn-outline" style="width: 100%; border-color: var(--accent-gold); color: var(--accent-gold);">📸 Open AI Shutter</a>
+      <a href="/booking.html" class="btn btn-primary" style="width: 100%;">Reserve Session</a>
+    </div>
+  </nav>
+
+  <!-- Portfolio Banner Header -->
+  <section class="section" style="padding-top: 9rem; padding-bottom: 3rem; text-align: center; border-bottom: 1px solid var(--border-subtle); background: radial-gradient(circle at 50% 0%, #1a1a24 0%, #0a0a0c 80%);">
+    <div class="container">
+      <span class="section-tag">Visual Archives</span>
+      <h1 class="section-title">The Portfolio</h1>
+      <p class="section-desc" style="max-width: 680px; margin: 0 auto;">
+        Documenting life, form, and emotion with unhurried craft. Browse by category to view comprehensive project galleries.
+      </p>
+    </div>
+  </section>
+
+  <!-- Category Filter Tabs & Gallery Grid -->
+  <section class="section" id="portfolioMainSection">
+    <div class="container">
+      
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs" id="categoryFilterTabs">
+        <button class="filter-tab active" data-category="All">All Works</button>
+        <button class="filter-tab" data-category="Wedding">Wedding</button>
+        <button class="filter-tab" data-category="Pre Wedding">Pre Wedding</button>
+        <button class="filter-tab" data-category="Portrait">Portrait</button>
+        <button class="filter-tab" data-category="Fashion">Fashion</button>
+        <button class="filter-tab" data-category="Events">Events</button>
+        <button class="filter-tab" data-category="Travel">Travel</button>
+        <button class="filter-tab" data-category="Commercial">Commercial</button>
+      </div>
+
+      <!-- Galleries Grid -->
+      <div class="portfolio-grid" id="portfolioGalleriesGrid">
+        <!-- Rendered dynamically via js/portfolio.js -->
+        <div style="text-align: center; grid-column: 1/-1; padding: 4rem; color: var(--text-muted);">
+          Loading photographic works...
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Commission CTA -->
+  <section class="section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-subtle);">
+    <div class="container-narrow" style="text-align: center;">
+      <span class="section-tag">Have a bespoke vision?</span>
+      <h2 class="section-title" style="margin-bottom: 1rem;">Reserve your shoot date or request custom creative direction.</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        Whether you are planning a destination celebration or an architectural campaign, we ensure every technical and artistic detail is meticulously aligned.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/booking.html" class="btn btn-primary btn-lg">Check Available Dates</a>
+        <a href="/contact.html" class="btn btn-outline btn-lg">Direct Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>LENSCRAFT</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Stories captured with intention. Fine art wedding, portrait, and commercial photography worldwide.
+          </p>
+        </div>
+        <div class="footer-links-col">
+          <h5>Portfolio</h5>
+          <ul>
+            <li><a href="/portfolio.html?cat=Wedding">Wedding</a></li>
+            <li><a href="/portfolio.html?cat=Pre%20Wedding">Pre Wedding</a></li>
+            <li><a href="/portfolio.html?cat=Portrait">Portrait</a></li>
+            <li><a href="/portfolio.html?cat=Fashion">Fashion</a></li>
+            <li><a href="/portfolio.html?cat=Travel">Travel</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h5>Studio</h5>
+          <ul>
+            <li><a href="/booking.html">Booking & Rates</a></li>
+            <li><a href="/contact.html">Contact Inquiries</a></li>
+            <li><a href="/admin.html">Studio Portal</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h5>Direct Contact</h5>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.5rem;" id="footerContactEmail">alexander.vance@lenscraft.studio</p>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);" id="footerContactPhone">+1 (555) 382-9401</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LensCraft Photography. All rights reserved.</p>
+        <p><a href="/" style="color: var(--accent-gold);">← Back to Homepage</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Concierge Widget -->
+  <button class="ai-widget-fab" id="aiChatToggle" title="Ask LensCraft AI Studio Concierge">✨</button>
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <span style="font-size: 1.2rem;">✨</span>
+        <div>
+          <h4 style="font-size: 0.95rem; font-weight: 600;">Studio Concierge</h4>
+          <span style="font-size: 0.72rem; color: var(--accent-gold);">Powered by Google Gemini</span>
+        </div>
+      </div>
+      <button class="lightbox-close-btn" id="aiChatClose" style="font-size: 1.2rem; padding: 0.2rem;">✕</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+      <div class="ai-msg bot">
+        Looking for a specific photography style or destination? Tell me what you have in mind!
+        <div class="ai-chips-wrap">
+          <button class="ai-chip-btn" data-query="Show me destination wedding stories">Destination weddings</button>
+          <button class="ai-chip-btn" data-query="What is your portrait pricing?">Portrait rates</button>
+          <button class="ai-chip-btn" data-query="I want to book an editorial session">Book session</button>
+        </div>
+      </div>
+    </div>
+    <form class="ai-chat-input-area" id="aiChatForm">
+      <input type="text" class="form-input" id="aiChatInput" placeholder="Ask about galleries, style, or pricing..." autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/portfolio.js"></script>
+</body>
+</html>
